@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Li Website 李师傅(•͈⌔•͈⑅)♡</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+:root {
+  --bg: #ffffff;
+  --sub: #fdf2f8;
+  --pink: #fce7f3;
+  --p-dark: #ec4899;
+  --text: #1f2937;
+  --light: #6b7280;
+  --border: #fbcfe8;
+  --btn: #ec4899;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --sub: #1e293b;
+  --pink: #2b1a3f;
+  --p-dark: #db2777;
+  --text: #f3f4f6;
+  --light: #d1d5db;
+  --border: #472a4a;
+  --btn: #ec4899;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: all 0.3s ease;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* 加载动画 */
+.loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  gap: 16px;
+}
+.loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+.paw-loader {
+  width: 50px;
+  height: 50px;
+  background-image: url('https://i.imgs.ovh/2026/02/19/yB9tR1.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  animation: bounce 1s infinite alternate ease-in-out;
+}
+.spin-loader {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--pink);
+  border-top-color: var(--btn);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bounce { to { transform: translateY(-10px); } }
+.loading-text {
+  font-size: 16px;
+  color: var(--btn);
+  font-weight: 600;
+  animation: fade 1.2s infinite alternate;
+}
+@keyframes fade { to { opacity: 1; } }
+
+/* 点击水波 */
+.ripple {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(236,72,153,0.15);
+  transform: scale(0);
+  animation: ripple-anim 0.7s ease-out forwards;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes ripple-anim { to { transform: scale(5); opacity: 0; } }
+
+/* 导航 */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--pink);
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nav-title {
+  font-size: 22px;
+  font-weight: 700;
+}
+.nav-right {
+  display: flex;
+  gap: 12px;
+}
+.theme-btn, .menu-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pink);
+  border: none;
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.theme-btn:hover, .menu-btn:hover {
+  background: var(--btn);
+  color: #fff;
+}
+
+/* 图标栏 */
+.icon-row {
+  display: flex;
+  gap: 10px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.icon-row::-webkit-scrollbar { display: none; }
+.icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-box img {
+  width: 65%;
+  height: 65%;
+  object-fit: contain;
+}
+
+/* 主内容 */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 50px 20px;
+  text-align: center;
+  position: relative;
+}
+.main-title {
+  font-size: 36px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ec4899, #8b5cf6);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 12px;
+}
+.sub-title {
+  color: var(--light);
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* 按钮 */
+.btn-group {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.btn {
+  padding: 14px 32px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+.btn-primary {
+  background: var(--btn);
+  color: #fff;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+}
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.btn-secondary:hover {
+  background: var(--pink);
+  transform: translateY(-2px);
+}
+
+/* 数据卡片 */
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 40px;
+}
+@media (min-width: 600px) {
+  .data-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.data-card {
+  background: var(--sub);
+  border-radius: 16px;
+  padding: 22px 14px;
+  border: 1px solid var(--border);
+}
+.data-num {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--btn);
+  margin-bottom: 6px;
+}
+.data-label {
+  font-size: 13px;
+  color: var(--light);
+}
+
+/* 功能模块 */
+.feature-list {
+  margin-bottom: 120px;
+}
+.feature-item {
+  background: var(--sub);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: left;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+}
+.feature-item h3 {
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+.feature-item p {
+  color: var(--light);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ======================
+   核心：双向分割旋转动画
+======================= */
+.animation-section {
+  width: 100%;
+  padding: 80px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--sub);
+  border-radius: 20px;
+  margin-bottom: 60px;
+  perspective: 1500px;
+}
+.split-wrapper {
+  width: 320px;
+  height: 320px;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* 原始单图 */
+.original-img {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://i.imgs.ovh/2026/02/17/yxHfuL.png');
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  transition: all 0.7s cubic-bezier(0.34,1.56,0.64,1);
+  z-index: 5;
+}
+
+/* 四宫格 */
+.split-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+}
+.split-item {
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  opacity: 0;
+  transform: rotateY(180deg) scale(0.9);
+  transition: all 0.9s cubic-bezier(0.34,1.56,0.64,1);
+}
+.split-item:nth-child(1) { background-image: url('https://i.imgs.ovh/2026/02/19/yBMaBx.jpeg'); }
+.split-item:nth-child(2) { background-image: url('https://i.imgs.ovh/2026/02/19/yBMZ2L.jpeg'); }
+.split-item:nth-child(3) { background-image: url('https://i.imgs.ovh/2026/02/19/yBMcFM.jpeg'); }
+.split-item:nth-child(4) { background-image: url('https://i.imgs.ovh/2026/02/19/yBMfDr.jpeg'); }
+
+/* 激活 → 分成四张 */
+.split-wrapper.active .original-img {
+  opacity: 0;
+  transform: scale(0.95);
+}
+.split-wrapper.active .split-item {
+  opacity: 1;
+  transform: rotateY(0deg) scale(1);
+}
+.split-wrapper.active .split-item:nth-child(1) { transition-delay: 0.2s; }
+.split-wrapper.active .split-item:nth-child(2) { transition-delay: 0.4s; }
+.split-wrapper.active .split-item:nth-child(3) { transition-delay: 0.6s; }
+.split-wrapper.active .split-item:nth-child(4) { transition-delay: 0.8s; }
+
+/* 关闭 → 恢复成一张 */
+.split-wrapper:not(.active) .split-item {
+  transition-delay: 0s !important;
+  transform: rotateY(180deg) scale(0.9);
+  opacity: 0;
+}
+.split-wrapper:not(.active) .original-img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 爪印 */
+.paw-print {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.6s cubic-bezier(0.34,1.56,0.64,1);
+  z-index: 2;
+}
+.paw-print.active {
+  opacity: 0.9;
+  transform: scale(1);
+}
+.paw-print.fade-out {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+/* 弹窗 */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.modal.show {
+  opacity: 1;
+  pointer-events: all;
+}
+.modal-box {
+  background: var(--bg);
+  width: 90%;
+  max-width: 380px;
+  padding: 32px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+.modal.show .modal-box {
+  transform: translateY(0);
+}
+.modal-title {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* 邮箱卡片 */
+.email-card {
+  text-align: center;
+}
+.email-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  overflow: hidden;
+  border: 3px solid var(--pink);
+}
+.email-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.email-address {
+  padding: 12px;
+  background: var(--sub);
+  border-radius: 10px;
+  color: var(--btn);
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+/* 登录注册 */
+.tab-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: var(--sub);
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: var(--btn);
+  color: #fff;
+}
+.form-panel {
+  display: none;
+}
+.form-panel.active {
+  display: block;
+}
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 6px 0;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--sub);
+  color: var(--text);
+  outline: none;
+}
+
+/* 页脚 */
+.footer {
+  text-align: center;
+  padding: 26px 20px;
+  border-top: 1px solid var(--border);
+  color: var(--light);
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 加载 -->
+<div class="loader" id="loader">
+  <div class="paw-loader"></div>
+  <div class="spin-loader"></div>
+  <div class="loading-text">Master Li Website 加载中</div>
+</div>
+
+<!-- 导航 -->
+<div class="navbar">
+  <div class="nav-left">
+    <div class="avatar">
+      <img src="https://i.imgs.ovh/2026/02/19/yB9KYn.png" alt="Avatar">
+    </div>
+    <div class="nav-title">Master Li Website</div>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn">D</button>
+    <button class="menu-btn">M</button>
+  </div>
+</div>
+
+<!-- 图标栏 -->
+<div class="icon-row">
+  <div class="icon-box"><img src="https://i.imgs.ovh/2026/02/19/yB9tR1.png"></div>
+  <div class="icon-box"><img src="https://i.imgs.ovh/2026/02/19/yB9p3L.png"></div>
+  <div class="icon-box"><img src="https://i.imgs.ovh/2026/02/19/yB9hTx.png"></div>
+  <div class="icon-box"><img src="https://i.imgs.ovh/2026/02/19/yB9GQM.png"></div>
+</div>
+
+<!-- 内容 -->
+<div class="container" id="page">
+  <h1 class="main-title">Master Li Website</h1>
+  <div class="sub-title">很好很棒｜十分完美｜好好好好｜ദ്ദി˶˃ ᵕ ˂ )✧</div>
+
+  <div class="btn-group">
+    <button class="btn btn-primary" id="openUser">立即进入</button>
+    <button class="btn btn-secondary" id="openEmail">联系邮箱</button>
+  </div>
+
+  <div class="data-grid">
+    <div class="data-card"><div class="data-num">ᗜ𖥦ᗜ</div><div class="data-label">（¯﹃¯）</div></div>
+    <div class="data-card"><div class="data-num"> ˃̶͈ ꇴ ˂̶͈ </div><div class="data-label">๑>ᴗO๑</div></div>
+    <div class="data-card"><div class="data-num">(•͈⌔•͈⑅)♡</div><div class="data-label">˃ 𖥦 ˂ </div></div>
+    <div class="data-card"><div class="data-num">1×</div><div class="data-label">标准倍率</div></div>
+  </div>
+
+  <div class="feature-list">
+    <div class="feature-item">
+      <h3>(•͈⌔•͈⑅)♡</h3>
+      <p>嘿嘿嘿嘿嘿嘿嘿嘿嘿嘿嘿嘿嘿嘿嘿嘿嘿嘿嘿嘿</p>
+    </div>
+    <div class="feature-item">
+      <h3>˃ 𖥦 ˂ </h3>
+      <p>曼波曼波曼波曼波曼波曼波曼波曼波曼波曼波</p>
+    </div>
+    <div class="feature-item">
+      <h3>๑>ᴗO๑</h3>
+      <p>咕咕嘎嘎咕咕嘎嘎咕咕嘎嘎咕咕嘎嘎咕咕嘎嘎</p>
+    </div>
+    <div class="feature-item">
+      <h3> ⸝⸝⸝ ╸▵╺⸝⸝⸝</h3>
+      <p>阿巴阿巴阿巴阿巴阿巴阿巴阿巴阿巴阿巴阿巴</p>
+    </div>
+  </div>
+
+  <!-- 双向分割动画区 -->
+  <div class="animation-section">
+    <div class="split-wrapper" id="splitAnim">
+      <div class="original-img"></div>
+      <div class="split-grid">
+        <div class="split-item"></div>
+        <div class="split-item"></div>
+        <div class="split-item"></div>
+        <div class="split-item"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 邮箱弹窗 -->
+<div class="modal" id="emailModal">
+  <div class="modal-box email-card">
+    <div class="email-avatar">
+      <img src="https://i.imgs.ovh/2026/02/19/yB9KYn.png" alt="Avatar">
+    </div>
+    <h3>Master Li</h3>
+    <div class="email-address">1741589271@qq.com</div>
+    <button class="btn btn-primary" style="width:100%" id="copyBtn">复制邮箱</button>
+  </div>
+</div>
+
+<!-- 登录弹窗 -->
+<div class="modal" id="userModal">
+  <div class="modal-box">
+    <div class="modal-title">用户中心</div>
+    <div class="tab-group">
+      <button class="tab-btn active" data-panel="login">登录</button>
+      <button class="tab-btn" data-panel="reg">注册</button>
+    </div>
+    <div class="form-panel active" id="login">
+      <input placeholder="邮箱/账号" type="text">
+      <input placeholder="密码" type="password">
+      <button class="btn btn-primary" style="width:100%;margin-top:12px">登录</button>
+    </div>
+    <div class="form-panel" id="reg">
+      <input placeholder="邮箱" type="email">
+      <input placeholder="设置密码" type="password">
+      <input placeholder="确认密码" type="password">
+      <button class="btn btn-primary" style="width:100%;margin-top:12px">注册</button>
+    </div>
+  </div>
+</div>
+
+<!-- 页脚 -->
+<div class="footer">© 2026 Master Li Website 网站定制服务</div>
+
+<script>
+// 加载
+window.addEventListener('load', () => {
+  setTimeout(() => loader.classList.add('hidden'), 1200);
+});
+
+// 深浅模式
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.onclick = () => {
+  if (document.body.dataset.theme === 'dark') {
+    document.body.dataset.theme = '';
+    themeBtn.textContent = 'D';
+  } else {
+    document.body.dataset.theme = 'dark';
+    themeBtn.textContent = 'L';
+  }
+};
+
+// 弹窗
+openUser.onclick = () => userModal.classList.add('show');
+openEmail.onclick = () => emailModal.classList.add('show');
+
+userModal.onclick = e => e.target === userModal && userModal.classList.remove('show');
+emailModal.onclick = e => e.target === emailModal && emailModal.classList.remove('show');
+
+// 登录注册切换
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.panel).classList.add('active');
+  };
+});
+
+// 复制邮箱
+copyBtn.onclick = () => {
+  navigator.clipboard.writeText('1741589271@qq.com').then(() => {
+    copyBtn.textContent = '复制成功';
+    setTimeout(() => copyBtn.textContent = '复制邮箱', 1600);
+  });
+};
+
+// 水波
+document.addEventListener('click', e => {
+  const ripple = document.createElement('div');
+  ripple.className = 'ripple';
+  ripple.style.left = e.clientX - 10 + 'px';
+  ripple.style.top = e.clientY - 10 + 'px';
+  document.body.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 700);
+});
+
+// 爪印
+const paws = [
+  'https://i.imgs.ovh/2026/02/19/yB9tR1.png',
+  'https://i.imgs.ovh/2026/02/19/yB9p3L.png',
+  'https://i.imgs.ovh/2026/02/19/yB9hTx.png',
+  'https://i.imgs.ovh/2026/02/19/yB9GQM.png',
+  'https://i.imgs.ovh/2026/02/19/yB9mur.png'
+];
+let pawIdx = 0;
+page.onclick = e => {
+  const r = page.getBoundingClientRect();
+  const x = e.clientX - r.left - 20;
+  const y = e.clientY - r.top - 20;
+  const p = document.createElement('div');
+  p.className = 'paw-print';
+  p.style.left = x + 'px';
+  p.style.top = y + 'px';
+  p.style.backgroundImage = `url(${paws[pawIdx]})`;
+  pawIdx = (pawIdx + 1) % paws.length;
+  page.appendChild(p);
+  setTimeout(() => p.classList.add('active'), 10);
+  setTimeout(() => {
+    p.classList.add('fade-out');
+    setTimeout(() => p.remove(), 600);
+  }, 2200);
+};
+
+// ======================
+// 核心：双向动画逻辑
+// 下滑居中 → 分成四张
+// 上滑离开 → 恢复一张
+// ======================
+const splitAnim = document.getElementById('splitAnim');
+const observer = new IntersectionObserver(entries => {
+  const entry = entries[0];
+  if (entry.isIntersecting) {
+    splitAnim.classList.add('active');
+  } else {
+    splitAnim.classList.remove('active');
+  }
+}, { threshold: 0.5 });
+
+observer.observe(splitAnim);
+</script>
+</body>
+</html>
